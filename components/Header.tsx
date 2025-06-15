@@ -36,43 +36,43 @@ export default function Header() {
           : 'bg-transparent backdrop-blur-sm'
       }`}
     >
-      <nav className="container-custom py-6">
+      <nav className="container-custom py-3">
         <div className="flex items-center justify-between">
           {/* Logo with red accent and home functionality */}
           <button
             onClick={scrollToTop}
-            className={`text-xl font-black tracking-tight transition-colors duration-300 flex items-center gap-2 hover:scale-105 ${
+            className={`text-lg font-black tracking-tight transition-colors duration-300 flex items-center gap-1.5 hover:scale-105 ${
               isScrolled ? 'text-white' : 'text-black'
             }`}
           >
-            <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+            <div className="w-1.5 h-1.5 bg-red-500 rounded-full"></div>
             GYMNACITY
           </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-12">
+          <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
               item.href.startsWith('#') ? (
                 <a 
                   key={item.name}
                   href={item.href}
-                  className={`text-caption transition-colors duration-300 relative group ${
+                  className={`text-sm transition-colors duration-300 relative group ${
                     isScrolled ? 'text-white/70 hover:text-white' : 'text-black/70 hover:text-black'
                   }`}
                 >
                   {item.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-px bg-red-500 transition-all duration-300 group-hover:w-full"></span>
+                  <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-red-500 transition-all duration-300 group-hover:w-full"></span>
                 </a>
               ) : (
                 <Link 
                   key={item.name}
                   href={item.href}
-                  className={`text-caption transition-colors duration-300 relative group ${
+                  className={`text-sm transition-colors duration-300 relative group ${
                     isScrolled ? 'text-white/70 hover:text-white' : 'text-black/70 hover:text-black'
                   }`}
                 >
                   {item.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-px bg-red-500 transition-all duration-300 group-hover:w-full"></span>
+                  <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-red-500 transition-all duration-300 group-hover:w-full"></span>
                 </Link>
               )
             ))}
@@ -81,7 +81,7 @@ export default function Header() {
             <div>
             
             {/* CTA Button with red accent */}
-            <button className={`px-6 py-3 font-medium text-sm tracking-wider uppercase transition-all duration-300 relative overflow-hidden group ${
+            <button className={`px-4 py-2 font-medium text-xs tracking-wider uppercase transition-all duration-300 relative overflow-hidden group ${
               isScrolled 
                 ? 'bg-white text-black hover:bg-gray-100' 
                 : 'bg-black text-white hover:bg-gray-800'
@@ -91,21 +91,20 @@ export default function Header() {
             </button>
           </div>
 
-
         </div>
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className={`md:hidden mt-8 pb-6 border-t transition-colors duration-300 ${
+          <div className={`md:hidden mt-4 pb-4 border-t transition-colors duration-300 ${
             isScrolled ? 'border-white/10' : 'border-black/10'
           }`}>
-            <div className="flex flex-col space-y-6 mt-6">
+            <div className="flex flex-col space-y-4 mt-4">
               {navItems.map((item) => (
                 item.href.startsWith('#') ? (
                   <a 
                     key={item.name}
                     href={item.href}
-                    className={`text-caption transition-colors duration-300 ${
+                    className={`text-sm transition-colors duration-300 ${
                       isScrolled ? 'text-white/70 hover:text-white' : 'text-black/70 hover:text-black'
                     }`}
                     onClick={() => setIsMobileMenuOpen(false)}
@@ -116,7 +115,7 @@ export default function Header() {
                   <Link 
                     key={item.name}
                     href={item.href}
-                    className={`text-caption transition-colors duration-300 ${
+                    className={`text-sm transition-colors duration-300 ${
                       isScrolled ? 'text-white/70 hover:text-white' : 'text-black/70 hover:text-black'
                     }`}
                     onClick={() => setIsMobileMenuOpen(false)}
@@ -126,10 +125,7 @@ export default function Header() {
                 )
               ))}
               
-              {/* Mobile Home Button */}
-             
-              
-              <button className={`w-fit px-6 py-3 font-medium text-sm tracking-wider uppercase transition-all duration-300 ${
+              <button className={`w-fit px-4 py-2 font-medium text-xs tracking-wider uppercase transition-all duration-300 ${
                 isScrolled 
                   ? 'bg-white text-black hover:bg-gray-100' 
                   : 'bg-black text-white hover:bg-gray-800'

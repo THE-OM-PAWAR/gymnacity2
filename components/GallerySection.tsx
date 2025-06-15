@@ -195,11 +195,11 @@ export default function GallerySection() {
                   <img
                     src={item.src}
                     alt={item.title}
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
                   />
                   
                   {/* Overlay */}
-                  <div className="absolute inset-0 bg-black/60 group-hover:bg-black/40 transition-colors duration-500"></div>
+                  <div className="absolute inset-0 bg-black/60 group-hover:bg-transparent transition-colors duration-500"></div>
                   
                   {/* Video Play Button */}
                   {item.type === 'video' && (
