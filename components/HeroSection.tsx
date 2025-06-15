@@ -1,8 +1,17 @@
 'use client';
 
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MapPin, MessageCircle } from 'lucide-react';
 
 export default function HeroSection() {
+  const handleWhatsAppClick = () => {
+    const whatsappNumber = '+1234567890'; // Replace with actual WhatsApp number
+    const message = 'Hi! I\'m interested in joining Gymnacity. Can you provide more information?';
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+    
+    window.open(whatsappUrl, '_blank');
+  };
+
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center bg-white text-black overflow-hidden">
       {/* Main Content Container */}
@@ -39,6 +48,29 @@ export default function HeroSection() {
                 <span className="block drop-shadow-2xl text-shadow-lg">INSIDE</span>
                 <span className="block drop-shadow-2xl text-shadow-lg">AND OUT.</span>
               </h2>
+            </div>
+            
+            {/* Top Right - Location */}
+            <div className="absolute top-3 sm:top-4 lg:top-6 right-3 sm:right-4 lg:right-6">
+              <div className="flex items-center gap-2 bg-black/30 backdrop-blur-md px-3 py-2 rounded-full border border-white/20">
+                <MapPin size={12} className="sm:w-3 sm:h-3 lg:w-4 lg:h-4 text-white/80" />
+                <span className="text-white text-[10px] sm:text-xs lg:text-sm font-medium">
+                  Downtown, NY
+                </span>
+              </div>
+            </div>
+
+            {/* Top Left - WhatsApp Button */}
+            <div className="absolute top-3 sm:top-4 lg:top-6 left-3 sm:left-4 lg:left-6">
+              <button
+                onClick={handleWhatsAppClick}
+                className="group flex items-center gap-2 bg-green-500/90 backdrop-blur-md px-3 py-2 rounded-full border border-green-400/30 hover:bg-green-500 transition-all duration-300 hover:scale-105"
+              >
+                <MessageCircle size={12} className="sm:w-3 sm:h-3 lg:w-4 lg:h-4 text-white" />
+                <span className="text-white text-[10px] sm:text-xs lg:text-sm font-medium">
+                  WhatsApp
+                </span>
+              </button>
             </div>
             
             {/* Bottom Content - Enhanced mobile layout */}
