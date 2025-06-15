@@ -1,7 +1,7 @@
 "use client"
 import React from 'react';
 import Link from 'next/link';
-import { Gamepad2, Instagram, Linkedin, Globe, Mail } from 'lucide-react';
+import { Dumbbell, Instagram, Linkedin, Globe, Mail } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const Footer = () => {
@@ -33,8 +33,8 @@ const Footer = () => {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 viewport={{ once: true }}
               >
-                READY TO LEVEL UP?<br />
-                <span className="text-gray-800">LET'S GAME TOGETHER!</span>
+                READY TO TRANSFORM?<br />
+                <span className="text-gray-800">LET'S START TODAY!</span>
               </motion.h2>
               
               <motion.p 
@@ -44,8 +44,8 @@ const Footer = () => {
                 transition={{ duration: 0.8, delay: 0.4 }}
                 viewport={{ once: true }}
               >
-                Join the ultimate gaming experience at 11 PM Gaming Cafe. 
-                High-end PCs, VR adventures, and an electrifying community await.
+                Join the ultimate fitness experience at Gymnacity. 
+                State-of-the-art equipment, expert trainers, and a supportive community await.
               </motion.p>
             </div>
 
@@ -58,7 +58,7 @@ const Footer = () => {
             >
               <Link href="/contact">
                 <motion.button 
-                  className="bg-black text-white px-8 py-4 text-lg font-bold uppercase tracking-wider hover:bg-gray-800 hover:text-white transition-all duration-300 relative overflow-hidden group"
+                  className="bg-red-500 text-white px-8 py-4 text-lg font-bold uppercase tracking-wider hover:bg-red-600 transition-all duration-300 relative overflow-hidden group"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   style={{
@@ -66,9 +66,9 @@ const Footer = () => {
                     letterSpacing: '0.1em',
                   }}
                 >
-                  <span className="relative z-10">BOOK NOW</span>
+                  <span className="relative z-10">JOIN NOW</span>
                   <motion.div
-                    className="absolute inset-0 bg-gray-800"
+                    className="absolute inset-0 bg-red-600"
                     initial={{ x: '-100%' }}
                     whileHover={{ x: 0 }}
                     transition={{ duration: 0.3 }}
@@ -101,8 +101,9 @@ const Footer = () => {
               <nav className="space-y-4">
                 {[
                   { href: '/', label: 'HOME' },
-                  { href: '/gallery', label: 'GALLERY' },
-                  { href: '/pricing', label: 'PRICING' },
+                  { href: '/about', label: 'ABOUT' },
+                  { href: '/trainings', label: 'TRAININGS' },
+                  { href: '/membership', label: 'MEMBERSHIP' },
                   { href: '/contact', label: 'CONTACT' },
                 ].map((link, index) => (
                   <motion.div
@@ -114,7 +115,7 @@ const Footer = () => {
                   >
                     <Link 
                       href={link.href}
-                      className="block text-xl font-bold uppercase tracking-wide text-black hover:text-gray-600 transition-colors duration-300 group"
+                      className="block text-xl font-bold uppercase tracking-wide text-black hover:text-red-500 transition-colors duration-300 group"
                       style={{
                         fontFamily: 'var(--font-grotesk), Impact, Arial Black, sans-serif',
                         letterSpacing: '0.05em',
@@ -123,7 +124,7 @@ const Footer = () => {
                       <span className="relative">
                         {link.label}
                         <motion.div
-                          className="absolute bottom-0 left-0 h-0.5 bg-gray-600 w-0 group-hover:w-full transition-all duration-300"
+                          className="absolute bottom-0 left-0 h-0.5 bg-red-500 w-0 group-hover:w-full transition-all duration-300"
                         />
                       </span>
                     </Link>
@@ -152,17 +153,17 @@ const Footer = () => {
                 viewport={{ once: true }}
               >
                 {[
-                  { icon: Instagram, href: 'https://www.instagram.com/11pmgaming', label: 'Instagram' },
+                  { icon: Instagram, href: 'https://www.instagram.com/gymnacity', label: 'Instagram' },
                   { icon: Linkedin, href: '#', label: 'LinkedIn' },
                   { icon: Globe, href: '#', label: 'Website' },
-                  { icon: Mail, href: 'mailto:info@11pmgaming.com', label: 'Email' },
+                  { icon: Mail, href: 'mailto:info@gymnacity.com', label: 'Email' },
                 ].map((social, index) => (
                   <motion.a
                     key={social.label}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center hover:bg-gray-800 hover:text-white transition-all duration-300 group"
+                    className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center hover:bg-red-500 transition-all duration-300 group"
                     whileHover={{ scale: 1.1, rotate: 5 }}
                     whileTap={{ scale: 0.9 }}
                     initial={{ opacity: 0, scale: 0 }}
@@ -197,8 +198,8 @@ const Footer = () => {
                   whileHover={{ scale: 1.1, rotate: 10 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center group-hover:bg-gray-800 transition-colors duration-300">
-                    <Gamepad2 className="h-6 w-6 text-white group-hover:text-white transition-colors duration-300" />
+                  <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center group-hover:bg-red-500 transition-colors duration-300">
+                    <Dumbbell className="h-6 w-6 text-white transition-colors duration-300" />
                   </div>
                 </motion.div>
                 
@@ -211,8 +212,8 @@ const Footer = () => {
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <span className="text-black group-hover:text-gray-600 transition-colors duration-300">11</span>
-                  <span className="text-gray-800 group-hover:text-black transition-colors duration-300">PM</span>
+                  <span className="text-black group-hover:text-red-500 transition-colors duration-300">GYMNA</span>
+                  <span className="text-gray-800 group-hover:text-black transition-colors duration-300">CITY</span>
                 </motion.span>
               </Link>
 
@@ -220,7 +221,7 @@ const Footer = () => {
                 className="text-sm font-medium text-gray-600 uppercase tracking-wider"
                 style={{ letterSpacing: '0.1em' }}
               >
-                11 PM GAMING © {currentYear}
+                GYMNACITY © {currentYear}
               </motion.p>
             </motion.div>
 
@@ -234,7 +235,7 @@ const Footer = () => {
             >
               <Link 
                 href="#"
-                className="text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors duration-300 uppercase tracking-wider"
+                className="text-sm font-medium text-gray-500 hover:text-red-500 transition-colors duration-300 uppercase tracking-wider"
                 style={{ letterSpacing: '0.1em' }}
               >
                 INFOS & CREDITS
@@ -255,7 +256,7 @@ const Footer = () => {
             <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" strokeWidth="2" />
             <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" strokeWidth="1" />
             <circle cx="100" cy="100" r="40" fill="none" stroke="currentColor" strokeWidth="1" />
-            <text x="100" y="105" textAnchor="middle" className="text-4xl font-black" fill="currentColor">11PM</text>
+            <text x="100" y="105" textAnchor="middle" className="text-2xl font-black" fill="currentColor">GYM</text>
           </svg>
         </motion.div>
       </div>
