@@ -191,6 +191,7 @@ export default function GallerySection() {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
+                <div className="relative aspect-[3/4] overflow-hidden bg-zinc-900 border border-white/5 hover:border-red-500/20 transition-all duration-500">
                   <img
                     src={item.src}
                     alt={item.title}
