@@ -78,6 +78,8 @@ export default function Header() {
               )
             ))}
           </div>
+
+            <div>
             
             {/* CTA Button with red accent */}
             <button className={`px-6 py-3 font-medium text-sm tracking-wider uppercase transition-all duration-300 relative overflow-hidden group ${
@@ -90,15 +92,7 @@ export default function Header() {
             </button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button 
-            className={`md:hidden transition-colors duration-300 ${
-              isScrolled ? 'text-white' : 'text-black'
-            }`}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+
         </div>
 
         {/* Mobile Menu */}
@@ -134,18 +128,7 @@ export default function Header() {
               ))}
               
               {/* Mobile Home Button */}
-              <button
-                onClick={() => {
-                  scrollToTop();
-                  setIsMobileMenuOpen(false);
-                }}
-                className={`flex items-center gap-2 text-caption transition-colors duration-300 ${
-                  isScrolled ? 'text-white/70 hover:text-white' : 'text-black/70 hover:text-black'
-                }`}
-              >
-                <Home size={16} />
-                Home
-              </button>
+             
               
               <button className={`w-fit px-6 py-3 font-medium text-sm tracking-wider uppercase transition-all duration-300 ${
                 isScrolled 
