@@ -35,6 +35,7 @@
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
     --radius: 0.5rem;
+    --red-accent: 0 84% 60%;
   }
 }
 
@@ -105,6 +106,14 @@
   background-clip: text;
 }
 
+/* Red accent gradient */
+.text-red-gradient {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 /* Custom animations */
 @keyframes fadeInUp {
   from {
@@ -137,9 +146,19 @@
   @apply hover:bg-gray-100 transition-all duration-300;
 }
 
+.btn-primary-red {
+  @apply bg-red-500 text-white px-6 py-3 font-medium text-sm tracking-wider uppercase;
+  @apply hover:bg-red-600 transition-all duration-300;
+}
+
 .btn-secondary {
   @apply border border-white/20 text-white px-6 py-3 font-light text-sm tracking-wider uppercase;
   @apply hover:border-white/40 hover:bg-white/5 transition-all duration-300;
+}
+
+.btn-secondary-red {
+  @apply border border-red-500/50 text-red-500 px-6 py-3 font-light text-sm tracking-wider uppercase;
+  @apply hover:border-red-500 hover:bg-red-500/10 transition-all duration-300;
 }
 
 /* Grid system */
@@ -152,6 +171,19 @@
   @apply w-12 h-px bg-white/20;
 }
 
+.divider-red {
+  @apply w-12 h-px bg-red-500/50;
+}
+
 .divider-vertical {
   @apply w-px h-12 bg-white/20;
+}
+
+/* Red accent elements */
+.red-dot {
+  @apply w-2 h-2 bg-red-500 rounded-full;
+}
+
+.red-line {
+  @apply w-8 h-px bg-red-500;
 }

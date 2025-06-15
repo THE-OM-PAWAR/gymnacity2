@@ -1,76 +1,35 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-
 export default function MissionSection() {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section ref={sectionRef} className="py-24 md:py-32 bg-black" id="about">
+    <section className="py-32 md:py-40 bg-black" id="about">
       <div className="container-custom">
-        {/* Minimal divider */}
-        <div className="flex justify-center mb-16">
-          <div className="divider"></div>
+        {/* Minimal red divider */}
+        <div className="flex justify-center mb-20">
+          <div className="w-12 h-px bg-red-500/50"></div>
         </div>
 
-        <div className={`transition-all duration-1000 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-        }`}>
-          <div className="max-w-6xl mx-auto">
-            {/* Main heading */}
-            <div className="text-center mb-20">
-              <h2 className="text-display text-4xl md:text-6xl lg:text-7xl text-white mb-8">
-                FITNESS SHOULD BE
-                <br />
-                <span className="text-white/40">ACCESSIBLE TO EVERYONE</span>
-              </h2>
-            </div>
-            
-            {/* Content grid */}
-            <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
-              <div className="space-y-8">
-                <div className="text-caption text-white/50 mb-4">
-                  Our Philosophy
-                </div>
-                <p className="text-body text-lg md:text-xl text-white/80 leading-relaxed">
-                  Whether you're a seasoned athlete or just getting started, we have a variety of equipment and classes to suit your needs. Our experienced trainers are here to guide you every step of the way.
-                </p>
-              </div>
-              
-              <div className="space-y-8">
-                <div className="text-caption text-white/50 mb-4">
-                  Our Commitment
-                </div>
-                <p className="text-body text-lg md:text-xl text-white/80 leading-relaxed">
-                  From state-of-the-art cardio machines to free weights and functional training areas, we've created a space where everyone can find their perfect workout environment.
-                </p>
-              </div>
-            </div>
+        <div className="max-w-6xl mx-auto text-center">
+          {/* Main heading */}
+          <h2 className="text-display text-5xl md:text-7xl lg:text-8xl text-white mb-16">
+            FITNESS SHOULD BE
+            <br />
+            <span className="text-white/30">ACCESSIBLE TO EVERYONE</span>
+          </h2>
+          
+          {/* Single centered paragraph */}
+          <div className="max-w-3xl mx-auto mb-16">
+            <p className="text-body text-xl md:text-2xl text-white/70 leading-relaxed">
+              Whether you're a seasoned athlete or just getting started, we have everything you need to succeed.
+            </p>
+          </div>
 
-            {/* CTA */}
-            <div className="text-center mt-16">
-              <button className="btn-primary">
-                Start Your Journey
-              </button>
-            </div>
+          {/* Simple CTA with red accent */}
+          <div className="flex justify-center">
+            <button className="bg-red-500 text-white px-8 py-4 font-medium text-sm tracking-wider uppercase hover:bg-red-600 transition-all duration-300 relative overflow-hidden group">
+              <span className="relative z-10">Start Your Journey</span>
+              <div className="absolute inset-0 bg-red-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+            </button>
           </div>
         </div>
       </div>

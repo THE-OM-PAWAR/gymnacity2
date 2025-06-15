@@ -51,10 +51,11 @@ export default function TrainingsSection() {
         <div className={`transition-all duration-1000 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}>
-          {/* Section header */}
+          {/* Section header with red accent */}
           <div className="flex items-center justify-between mb-20">
             <div>
-              <div className="text-caption text-white/50 mb-4">
+              <div className="text-caption text-white/50 mb-4 flex items-center gap-2">
+                <div className="w-1 h-1 bg-red-500 rounded-full"></div>
                 What We Offer
               </div>
               <h2 className="text-display text-4xl md:text-5xl lg:text-6xl text-white">
@@ -64,7 +65,7 @@ export default function TrainingsSection() {
             
             <div className="hidden md:flex items-center gap-3 text-white/70 hover:text-white transition-colors duration-300 cursor-pointer group">
               <span className="text-caption">View All</span>
-              <div className="w-8 h-8 border border-white/20 rounded-full flex items-center justify-center group-hover:border-white/40 transition-colors duration-300">
+              <div className="w-8 h-8 border border-red-500/30 rounded-full flex items-center justify-center group-hover:border-red-500 group-hover:bg-red-500/10 transition-all duration-300">
                 <ArrowRight size={14} />
               </div>
             </div>
@@ -80,7 +81,7 @@ export default function TrainingsSection() {
                 }`}
                 style={{ transitionDelay: `${index * 200}ms` }}
               >
-                <div className="relative overflow-hidden bg-zinc-900 border border-white/5 hover:border-white/10 transition-all duration-500">
+                <div className="relative overflow-hidden bg-zinc-900 border border-white/5 hover:border-red-500/20 transition-all duration-500">
                   <div className="aspect-[4/5] relative">
                     <img 
                       src={training.image}
@@ -92,7 +93,7 @@ export default function TrainingsSection() {
                     {/* Content overlay */}
                     <div className="absolute bottom-0 left-0 right-0 p-8">
                       <div className="flex items-center gap-3 mb-4">
-                        <training.icon size={18} className="text-white/70" />
+                        <training.icon size={18} className="text-red-500/70" />
                         <div className="text-caption text-white/50">
                           Training
                         </div>
@@ -107,7 +108,7 @@ export default function TrainingsSection() {
                       </p>
                       
                       <div className="flex items-center justify-end">
-                        <div className="w-8 h-8 border border-white/20 rounded-full flex items-center justify-center group-hover:border-white/40 group-hover:bg-white/5 transition-all duration-300">
+                        <div className="w-8 h-8 border border-red-500/30 rounded-full flex items-center justify-center group-hover:border-red-500 group-hover:bg-red-500/10 transition-all duration-300">
                           <ArrowRight size={14} className="text-white/70" />
                         </div>
                       </div>

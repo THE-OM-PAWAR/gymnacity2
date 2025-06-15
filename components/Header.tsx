@@ -27,10 +27,11 @@ export default function Header() {
     >
       <nav className="container-custom py-6">
         <div className="flex items-center justify-between">
-          {/* Logo */}
-          <div className={`text-xl font-black tracking-tight transition-colors duration-300 ${
+          {/* Logo with red accent */}
+          <div className={`text-xl font-black tracking-tight transition-colors duration-300 flex items-center gap-2 ${
             isScrolled ? 'text-white' : 'text-black'
           }`}>
+            <div className="w-2 h-2 bg-red-500 rounded-full"></div>
             GYMNACITY
           </div>
 
@@ -45,21 +46,20 @@ export default function Header() {
                 }`}
               >
                 {item}
-                <span className={`absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full ${
-                  isScrolled ? 'bg-white' : 'bg-black'
-                }`}></span>
+                <span className="absolute -bottom-1 left-0 w-0 h-px bg-red-500 transition-all duration-300 group-hover:w-full"></span>
               </a>
             ))}
           </div>
 
-          {/* CTA Button */}
+          {/* CTA Button with red accent */}
           <div className="hidden md:block">
-            <button className={`px-6 py-3 font-medium text-sm tracking-wider uppercase transition-all duration-300 ${
+            <button className={`px-6 py-3 font-medium text-sm tracking-wider uppercase transition-all duration-300 relative overflow-hidden group ${
               isScrolled 
                 ? 'bg-white text-black hover:bg-gray-100' 
                 : 'bg-black text-white hover:bg-gray-800'
             }`}>
-              Join Today
+              <span className="relative z-10">Join Today</span>
+              <div className="absolute top-0 right-0 w-1 h-full bg-red-500 transform translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
             </button>
           </div>
 

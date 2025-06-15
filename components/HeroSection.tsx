@@ -8,9 +8,11 @@ export default function HeroSection() {
       {/* Main Content Container */}
       <div className="w-full max-w-7xl mx-auto flex flex-col items-center pt-20 sm:pt-24 lg:pt-28 px-4 sm:px-6 lg:px-8">
         
-        {/* Small Label */}
-        <div className="text-[9px] sm:text-[10px] lg:text-sm font-semibold text-black/60 uppercase tracking-[0.2em] sm:tracking-[0.25em] lg:tracking-[0.3em] text-center mb-3 sm:mb-4 lg:mb-8 animate-fadeInUp">
+        {/* Small Label with red accent */}
+        <div className="text-[9px] sm:text-[10px] lg:text-sm font-semibold text-black/60 uppercase tracking-[0.2em] sm:tracking-[0.25em] lg:tracking-[0.3em] text-center mb-3 sm:mb-4 lg:mb-8 animate-fadeInUp flex items-center gap-2">
+          <div className="w-1 h-1 bg-red-500 rounded-full"></div>
           ACHIEVE YOUR FITNESS GOALS
+          <div className="w-1 h-1 bg-red-500 rounded-full"></div>
         </div>
         
         {/* Main Headlines - Improved mobile scaling */}
@@ -48,7 +50,7 @@ export default function HeroSection() {
                   <div className="text-white text-[10px] sm:text-xs lg:text-base font-light max-w-[140px] sm:max-w-[200px] lg:max-w-xs leading-relaxed drop-shadow-md">
                     We are dedicated to helping you achieve your fitness goals and improve your overall health and well-being.
                   </div>
-                  <button className="group w-9 h-9 sm:w-10 sm:h-10 lg:w-14 lg:h-14 bg-white/25 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white/35 hover:scale-110 transition-all duration-300 border border-white/30 shadow-lg flex-shrink-0">
+                  <button className="group w-9 h-9 sm:w-10 sm:h-10 lg:w-14 lg:h-14 bg-red-500/80 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-red-500 hover:scale-110 transition-all duration-300 border border-red-400/50 shadow-lg flex-shrink-0">
                     <ArrowRight size={14} className="sm:w-4 sm:h-4 lg:w-6 lg:h-6 text-white group-hover:translate-x-1 transition-transform duration-300" />
                   </button>
                 </div>
@@ -61,16 +63,16 @@ export default function HeroSection() {
             </div>
           </div>
           
-          {/* Enhanced decorative elements - Better mobile scaling */}
-          <div className="absolute -top-1.5 -right-1.5 sm:-top-2 sm:-right-2 lg:-top-4 lg:-right-4 w-4 h-4 sm:w-6 sm:h-6 lg:w-12 lg:h-12 border-2 border-black/15 rounded-full animate-pulse"></div>
-          <div className="absolute -bottom-1.5 -left-1.5 sm:-bottom-2 sm:-left-2 lg:-bottom-4 lg:-left-4 w-3 h-3 sm:w-4 sm:h-4 lg:w-8 lg:h-8 bg-black/10 rounded-full"></div>
-          <div className="absolute top-1/2 -left-0.5 sm:-left-1 lg:-left-2 w-1.5 h-1.5 sm:w-2 sm:h-2 lg:w-3 lg:h-3 bg-black/5 rounded-full"></div>
+          {/* Enhanced decorative elements with red accents */}
+          <div className="absolute -top-1.5 -right-1.5 sm:-top-2 sm:-right-2 lg:-top-4 lg:-right-4 w-4 h-4 sm:w-6 sm:h-6 lg:w-12 lg:h-12 border-2 border-red-500/30 rounded-full animate-pulse"></div>
+          <div className="absolute -bottom-1.5 -left-1.5 sm:-bottom-2 sm:-left-2 lg:-bottom-4 lg:-left-4 w-3 h-3 sm:w-4 sm:h-4 lg:w-8 lg:h-8 bg-red-500/20 rounded-full"></div>
+          <div className="absolute top-1/2 -left-0.5 sm:-left-1 lg:-left-2 w-1.5 h-1.5 sm:w-2 sm:h-2 lg:w-3 lg:h-3 bg-red-500/30 rounded-full"></div>
         </div>
       </div>
       
       {/* Enhanced scroll indicator - Better mobile visibility */}
       <div className="absolute bottom-4 sm:bottom-6 lg:bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-1 sm:gap-2 text-black/50 animate-bounce">
-        <div className="w-px h-4 sm:h-6 lg:h-8 bg-gradient-to-b from-black/30 to-transparent"></div>
+        <div className="w-px h-4 sm:h-6 lg:h-8 bg-gradient-to-b from-red-500/50 to-transparent"></div>
         <div className="text-[9px] sm:text-[10px] lg:text-xs uppercase tracking-widest font-medium">Scroll</div>
       </div>
 

@@ -44,9 +44,9 @@ export default function TempleSection() {
 
       {/* Content */}
       <div className="relative z-10 container-custom">
-        {/* Minimal divider */}
+        {/* Red divider */}
         <div className="flex justify-center mb-16">
-          <div className="divider"></div>
+          <div className="w-12 h-px bg-red-500/50"></div>
         </div>
 
         <div className={`transition-all duration-1000 ${
@@ -71,11 +71,12 @@ export default function TempleSection() {
 
             {/* CTA and Stats */}
             <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20">
-              <button className="btn-primary">
-                Transform Today
+              <button className="bg-red-500 text-white px-8 py-4 font-medium text-sm tracking-wider uppercase hover:bg-red-600 transition-all duration-300 relative overflow-hidden group">
+                <span className="relative z-10">Transform Today</span>
+                <div className="absolute inset-0 bg-red-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
               </button>
               
-              {/* Stats */}
+              {/* Stats with red accents */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
                 {stats.map((stat, index) => (
                   <div 
@@ -85,7 +86,8 @@ export default function TempleSection() {
                     }`}
                     style={{ transitionDelay: `${600 + index * 100}ms` }}
                   >
-                    <div className="text-display text-2xl md:text-3xl text-white mb-1">
+                    <div className="text-display text-2xl md:text-3xl text-white mb-1 flex items-center justify-center gap-2">
+                      <div className="w-1 h-1 bg-red-500 rounded-full"></div>
                       {stat.number}
                     </div>
                     <div className="text-caption text-white/50">
