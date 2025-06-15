@@ -84,7 +84,7 @@ export default function MembershipSection() {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               <div className="w-8 h-px bg-white/20"></div>
-              <span className="text-caption text-white/40 text-xs">CHOOSE YOUR PLAN</span>
+              <p className="text-caption text-white/40 text-xs">CHOOSE YOUR PLAN</p>
             </motion.div>
             
             <motion.h2 
@@ -216,7 +216,7 @@ export default function MembershipSection() {
               </div>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
