@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Phone, Mail, MapPin, Clock, MessageCircle, Send } from 'lucide-react';
+import { ArrowRight, MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -9,52 +9,44 @@ import Footer from '@/components/Footer';
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: '',
+    email: '',
     phone: '',
     message: ''
   });
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Handle form submission
+    console.log('Form submitted:', formData);
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
   };
 
-  const handleWhatsAppSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    const whatsappNumber = '+1234567890'; // Replace with actual WhatsApp number
-    const message = `Hi! I'm ${formData.name}.\n\nPhone: ${formData.phone}\n\nMessage: ${formData.message}`;
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
-    
-    window.open(whatsappUrl, '_blank');
-  };
-
   const contactInfo = [
+    {
+      icon: MapPin,
+      title: 'Location',
+      details: ['123 Fitness Street', 'Downtown, NY 10001']
+    },
     {
       icon: Phone,
       title: 'Phone',
-      details: '+1 (555) 123-4567',
-      subtitle: 'Call us anytime'
+      details: ['+1 (555) 123-4567', '+1 (555) 987-6543']
     },
     {
       icon: Mail,
       title: 'Email',
-      details: 'info@gymnacity.com',
-      subtitle: 'We reply within 24hrs'
-    },
-    {
-      icon: MapPin,
-      title: 'Location',
-      details: '123 Fitness Street, Gym City',
-      subtitle: 'Come visit us'
+      details: ['info@gymnacity.com', 'support@gymnacity.com']
     },
     {
       icon: Clock,
       title: 'Hours',
-      details: '24/7 Access',
-      subtitle: 'Always open for members'
+      details: ['Mon-Fri: 5AM - 11PM', 'Sat-Sun: 6AM - 10PM']
     }
   ];
 
@@ -63,204 +55,184 @@ export default function ContactPage() {
       <Header />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-black via-gray-900 to-black">
+      <section className="pt-32 pb-20 bg-white text-black">
         <div className="container-custom">
           <motion.div
-            className="text-center max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
+            className="text-center"
           >
-            <div className="flex items-center justify-center gap-2 mb-6">
-              <div className="w-1 h-1 bg-red-500 rounded-full"></div>
-              <span className="text-caption text-white/50">GET IN TOUCH</span>
-              <div className="w-1 h-1 bg-red-500 rounded-full"></div>
+            <div className="text-caption text-black/50 mb-6">
+              GET IN TOUCH
             </div>
-            
-            <h1 className="text-display text-5xl md:text-7xl lg:text-8xl text-white mb-8">
-              LET'S START YOUR
-              <br />
-              <span className="text-red-gradient">FITNESS JOURNEY</span>
+            <h1 className="text-display text-5xl md:text-7xl lg:text-8xl mb-8">
+              CONTACT US
             </h1>
-            
-            <p className="text-body text-lg md:text-xl text-white/70 leading-relaxed">
-              Ready to transform your life? Get in touch with us and let's make it happen together.
+            <p className="text-body text-lg md:text-xl text-black/70 max-w-2xl mx-auto">
+              Ready to start your fitness journey? We're here to help you every step of the way.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section className="py-20">
+      {/* Contact Form & Info Section */}
+      <section className="py-24 bg-black">
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
             
-            {/* Contact Info */}
+            {/* Contact Form */}
             <motion.div
-              className="space-y-12"
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <div>
-                <h2 className="text-heading text-3xl md:text-4xl text-white mb-8">
-                  Get In Touch
+              <div className="mb-12">
+                <h2 className="text-heading text-3xl md:text-4xl mb-4">
+                  Send us a message
                 </h2>
-                <p className="text-body text-white/60 leading-relaxed mb-12">
-                  Have questions about our programs, membership, or facilities? 
-                  We're here to help you every step of the way.
+                <p className="text-body text-white/60">
+                  Fill out the form below and we'll get back to you within 24 hours.
                 </p>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-8">
-                {contactInfo.map((info, index) => (
-                  <motion.div
-                    key={info.title}
-                    className="group"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                  >
-                    <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 bg-red-500/10 rounded-full flex items-center justify-center group-hover:bg-red-500/20 transition-colors duration-300">
-                        <info.icon className="w-5 h-5 text-red-500" />
-                      </div>
-                      <div>
-                        <h3 className="text-heading text-lg text-white mb-1">
-                          {info.title}
-                        </h3>
-                        <p className="text-body text-white/80 mb-1">
-                          {info.details}
-                        </p>
-                        <p className="text-caption text-white/50">
-                          {info.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* WhatsApp Contact Form */}
-            <motion.div
-              className="bg-zinc-950 border border-white/10 p-8 lg:p-10"
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <div className="flex items-center gap-3 mb-8">
-                <MessageCircle className="w-6 h-6 text-green-500" />
-                <h3 className="text-heading text-2xl text-white">
-                  Message us on WhatsApp
-                </h3>
-              </div>
-
-              <form onSubmit={handleWhatsAppSubmit} className="space-y-6">
-                <div>
-                  <label htmlFor="name" className="block text-caption text-white/70 mb-3">
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    required
-                    className="w-full bg-black/50 border border-white/20 px-4 py-3 text-white placeholder-white/40 focus:border-red-500 focus:outline-none transition-colors duration-300"
-                    placeholder="Enter your full name"
-                  />
+              <form onSubmit={handleSubmit} className="space-y-8">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-caption text-white/50 mb-3">
+                      FULL NAME
+                    </label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      className="w-full bg-transparent border-b border-white/20 pb-3 text-white placeholder-white/40 focus:border-white/60 focus:outline-none transition-colors duration-300"
+                      placeholder="Enter your full name"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-caption text-white/50 mb-3">
+                      EMAIL ADDRESS
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className="w-full bg-transparent border-b border-white/20 pb-3 text-white placeholder-white/40 focus:border-white/60 focus:outline-none transition-colors duration-300"
+                      placeholder="Enter your email"
+                      required
+                    />
+                  </div>
                 </div>
 
                 <div>
-                  <label htmlFor="phone" className="block text-caption text-white/70 mb-3">
-                    Phone Number
+                  <label className="block text-caption text-white/50 mb-3">
+                    PHONE NUMBER
                   </label>
                   <input
                     type="tel"
-                    id="phone"
                     name="phone"
                     value={formData.phone}
-                    onChange={handleInputChange}
-                    required
-                    className="w-full bg-black/50 border border-white/20 px-4 py-3 text-white placeholder-white/40 focus:border-red-500 focus:outline-none transition-colors duration-300"
+                    onChange={handleChange}
+                    className="w-full bg-transparent border-b border-white/20 pb-3 text-white placeholder-white/40 focus:border-white/60 focus:outline-none transition-colors duration-300"
                     placeholder="Enter your phone number"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-caption text-white/70 mb-3">
-                    Message
+                  <label className="block text-caption text-white/50 mb-3">
+                    MESSAGE
                   </label>
                   <textarea
-                    id="message"
                     name="message"
                     value={formData.message}
-                    onChange={handleInputChange}
-                    required
+                    onChange={handleChange}
                     rows={5}
-                    className="w-full bg-black/50 border border-white/20 px-4 py-3 text-white placeholder-white/40 focus:border-red-500 focus:outline-none transition-colors duration-300 resize-none"
-                    placeholder="Tell us about your fitness goals or any questions you have..."
+                    className="w-full bg-transparent border-b border-white/20 pb-3 text-white placeholder-white/40 focus:border-white/60 focus:outline-none transition-colors duration-300 resize-none"
+                    placeholder="Tell us about your fitness goals..."
+                    required
                   />
                 </div>
 
-                <button
+                <motion.button
                   type="submit"
-                  className="w-full bg-green-500 text-white py-4 font-medium text-sm tracking-wider uppercase hover:bg-green-600 transition-all duration-300 flex items-center justify-center gap-3 group"
+                  className="group flex items-center gap-4 bg-white text-black px-8 py-4 font-medium text-sm tracking-wider uppercase hover:bg-gray-100 transition-all duration-300"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                 >
-                  <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
-                  Send WhatsApp Message
-                </button>
+                  SEND MESSAGE
+                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
+                </motion.button>
               </form>
+            </motion.div>
 
-              <div className="mt-8 pt-8 border-t border-white/10">
-                <p className="text-caption text-white/50 text-center">
-                  Or call us directly at{' '}
-                  <a href="tel:+15551234567" className="text-red-500 hover:text-red-400 transition-colors duration-300">
-                    +1 (555) 123-4567
-                  </a>
+            {/* Contact Information */}
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="space-y-12"
+            >
+              <div>
+                <h2 className="text-heading text-3xl md:text-4xl mb-4">
+                  Get in touch
+                </h2>
+                <p className="text-body text-white/60">
+                  Visit us at our location or reach out through any of the channels below.
                 </p>
               </div>
+
+              <div className="space-y-10">
+                {contactInfo.map((info, index) => (
+                  <motion.div
+                    key={info.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: index * 0.1 }}
+                    viewport={{ once: true }}
+                    className="flex gap-6"
+                  >
+                    <div className="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center flex-shrink-0">
+                      <info.icon size={20} className="text-white/70" />
+                    </div>
+                    <div>
+                      <h3 className="text-caption text-white/50 mb-2">
+                        {info.title.toUpperCase()}
+                      </h3>
+                      {info.details.map((detail, idx) => (
+                        <p key={idx} className="text-body text-white/80">
+                          {detail}
+                        </p>
+                      ))}
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Map placeholder */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+                viewport={{ once: true }}
+                className="aspect-[4/3] bg-zinc-900 rounded-lg overflow-hidden relative"
+              >
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-center">
+                    <MapPin size={32} className="text-white/30 mx-auto mb-4" />
+                    <p className="text-caption text-white/40">
+                      INTERACTIVE MAP
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
             </motion.div>
           </div>
-        </div>
-      </section>
-
-      {/* Map Section */}
-      <section className="py-20 bg-zinc-950">
-        <div className="container-custom">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-heading text-3xl md:text-4xl text-white mb-4">
-              Visit Our Gym
-            </h2>
-            <p className="text-body text-white/60">
-              Located in the heart of the city with easy access and parking
-            </p>
-          </motion.div>
-
-          <motion.div
-            className="bg-gray-800 h-96 rounded-lg flex items-center justify-center"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <div className="text-center">
-              <MapPin className="w-12 h-12 text-red-500 mx-auto mb-4" />
-              <p className="text-white/60">Interactive map would be integrated here</p>
-              <p className="text-white/40 text-sm mt-2">123 Fitness Street, Gym City</p>
-            </div>
-          </motion.div>
         </div>
       </section>
 
