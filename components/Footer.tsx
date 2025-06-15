@@ -1,11 +1,15 @@
 "use client"
 import React from 'react';
 import Link from 'next/link';
-import { Dumbbell, Instagram, Linkedin, Globe, Mail } from 'lucide-react';
+import { Dumbbell, Instagram, Linkedin, Globe, Mail, Home } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <footer className="bg-gray-100 text-black relative overflow-hidden">
@@ -100,34 +104,53 @@ const Footer = () => {
               </motion.h3>
               <nav className="space-y-4">
                 {[
-                  { href: '/', label: 'HOME' },
-                  { href: '/about', label: 'ABOUT' },
-                  { href: '/trainings', label: 'TRAININGS' },
-                  { href: '/membership', label: 'MEMBERSHIP' },
-                  { href: '/contact', label: 'CONTACT' },
+                  { href: '#', label: 'HOME', onClick: scrollToTop },
+                  { href: '#about', label: 'ABOUT' },
+                  { href: '#trainings', label: 'TRAININGS' },
+                  { href: '#gallery', label: 'GALLERY' },
+                  { href: '#membership', label: 'MEMBERSHIP' },
+                  { href: '/contact', label: 'CONTACT', isLink: true },
                 ].map((link, index) => (
                   <motion.div
-                    key={link.href}
+                    key={link.label}
                     initial={{ opacity: 0, x: 20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.6, delay: 0.3 + (index * 0.1) }}
                     viewport={{ once: true }}
                   >
-                    <Link 
-                      href={link.href}
-                      className="block text-xl font-bold uppercase tracking-wide text-black hover:text-red-500 transition-colors duration-300 group"
-                      style={{
-                        fontFamily: 'var(--font-grotesk), Impact, Arial Black, sans-serif',
-                        letterSpacing: '0.05em',
-                      }}
-                    >
-                      <span className="relative">
-                        {link.label}
-                        <motion.div
-                          className="absolute bottom-0 left-0 h-0.5 bg-red-500 w-0 group-hover:w-full transition-all duration-300"
-                        />
-                      </span>
-                    </Link>
+                    {link.isLink ? (
+                      <Link 
+                        href={link.href}
+                        className="block text-xl font-bold uppercase tracking-wide text-black hover:text-red-500 transition-colors duration-300 group"
+                        style={{
+                          fontFamily: 'var(--font-grotesk), Impact, Arial Black, sans-serif',
+                          letterSpacing: '0.05em',
+                        }}
+                      >
+                        <span className="relative">
+                          {link.label}
+                          <motion.div
+                            className="absolute bottom-0 left-0 h-0.5 bg-red-500 w-0 group-hover:w-full transition-all duration-300"
+                          />
+                        </span>
+                      </Link>
+                    ) : (
+                      <button
+                        onClick={link.onClick || (() => {})}
+                        className="block text-xl font-bold uppercase tracking-wide text-black hover:text-red-500 transition-colors duration-300 group text-left"
+                        style={{
+                          fontFamily: 'var(--font-grotesk), Impact, Arial Black, sans-serif',
+                          letterSpacing: '0.05em',
+                        }}
+                      >
+                        <span className="relative">
+                          {link.label}
+                          <motion.div
+                            className="absolute bottom-0 left-0 h-0.5 bg-red-500 w-0 group-hover:w-full transition-all duration-300"
+                          />
+                        </span>
+                      </button>
+                    )}
                   </motion.div>
                 ))}
               </nav>
@@ -192,7 +215,7 @@ const Footer = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true }}
             >
-              <Link href="/" className="flex items-center gap-2 group">
+              <button onClick={scrollToTop} className="flex items-center gap-2 group">
                 <motion.div 
                   className="relative"
                   whileHover={{ scale: 1.1, rotate: 10 }}
@@ -215,7 +238,7 @@ const Footer = () => {
                   <span className="text-black group-hover:text-red-500 transition-colors duration-300">GYMNA</span>
                   <span className="text-gray-800 group-hover:text-black transition-colors duration-300">CITY</span>
                 </motion.span>
-              </Link>
+              </button>
 
               <motion.p 
                 className="text-sm font-medium text-gray-600 uppercase tracking-wider"
