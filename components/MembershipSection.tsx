@@ -107,7 +107,7 @@ export default function MembershipSection() {
             {memberships.map((membership, index) => (
               <motion.div
                 key={membership.number}
-                className="group relative bg-zinc-950 border border-white/5 hover:border-white/10 transition-all duration-500 overflow-hidden"
+                className="group relative bg-zinc-950 border border-white/20 hover:border-white/20 transition-all duration-500 overflow-hidden"
                 initial={{ opacity: 0, y: 20 }}
                 animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 transition={{ duration: 0.6, delay: 0.4 + (index * 0.1) }}
@@ -125,7 +125,7 @@ export default function MembershipSection() {
                 <div className="p-6 md:p-8">
                   {/* Number - Large Background */}
                   <motion.div 
-                    className="absolute top-4 right-4 text-6xl md:text-7xl font-black text-white/5 group-hover:text-white/10 transition-colors duration-500"
+                    className="absolute top-4 right-4 text-6xl md:text-7xl font-black text-white/20 group-hover:text-white/20 transition-colors duration-100"
                     style={{
                       fontFamily: 'var(--font-grotesk), Impact, Arial Black, sans-serif',
                       lineHeight: 0.8,
