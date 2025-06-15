@@ -8,18 +8,22 @@ import GallerySection from '@/components/GallerySection';
 import MembershipSection from '@/components/MembershipSection';
 import TempleSection from '@/components/TempleSection';
 import Footer from '@/components/Footer';
+import LoadingAnimation from '@/components/LoadingAnimation';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black text-white">
-      <Header />
-      <HeroSection />
-      <MissionSection />
-      <TrainingsSection />
-      <GallerySection />
-      <MembershipSection />
-      <TempleSection />
-      <Footer />
-    </main>
+    <>
+      <LoadingAnimation />
+      <main className="min-h-screen bg-black text-white">
+        <Header />
+        <HeroSection />
+        <MissionSection />
+        <TrainingsSection />
+        <GallerySection />
+        <MembershipSection />
+        <TempleSection />
+        <Footer />
+      </main>
+    </>
   );
 }
