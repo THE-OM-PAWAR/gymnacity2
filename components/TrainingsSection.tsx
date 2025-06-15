@@ -75,8 +75,8 @@ export default function TrainingsSection() {
               animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
-              <span className="block text-white">TRAIN</span>
-              <span className="block text-white/20">INGS</span>
+              <span className="block text-white">TRAININGS</span>
+              <span className="block text-white/20">OFFER</span>
             </motion.h2>
           </div>
 
