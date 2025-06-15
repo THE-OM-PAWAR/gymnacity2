@@ -22,13 +22,15 @@ export default function Header() {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled 
           ? 'bg-black/80 backdrop-blur-xl border-b border-white/5' 
-          : 'bg-transparent'
+          : 'bg-transparent backdrop-blur-sm'
       }`}
     >
       <nav className="container-custom py-6">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <div className="text-xl font-black tracking-tight text-white">
+          <div className={`text-xl font-black tracking-tight transition-colors duration-300 ${
+            isScrolled ? 'text-white' : 'text-black'
+          }`}>
             GYMNACITY
           </div>
 
@@ -38,24 +40,34 @@ export default function Header() {
               <a 
                 key={item}
                 href={`#${item.toLowerCase()}`}
-                className="text-caption text-white/70 hover:text-white transition-colors duration-300 relative group"
+                className={`text-caption transition-colors duration-300 relative group ${
+                  isScrolled ? 'text-white/70 hover:text-white' : 'text-black/70 hover:text-black'
+                }`}
               >
                 {item}
-                <span className="absolute -bottom-1 left-0 w-0 h-px bg-white transition-all duration-300 group-hover:w-full"></span>
+                <span className={`absolute -bottom-1 left-0 w-0 h-px transition-all duration-300 group-hover:w-full ${
+                  isScrolled ? 'bg-white' : 'bg-black'
+                }`}></span>
               </a>
             ))}
           </div>
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <button className="btn-primary">
+            <button className={`px-6 py-3 font-medium text-sm tracking-wider uppercase transition-all duration-300 ${
+              isScrolled 
+                ? 'bg-white text-black hover:bg-gray-100' 
+                : 'bg-black text-white hover:bg-gray-800'
+            }`}>
               Join Today
             </button>
           </div>
 
           {/* Mobile Menu Button */}
           <button 
-            className="md:hidden text-white"
+            className={`md:hidden transition-colors duration-300 ${
+              isScrolled ? 'text-white' : 'text-black'
+            }`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -64,19 +76,27 @@ export default function Header() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-8 pb-6 border-t border-white/10">
+          <div className={`md:hidden mt-8 pb-6 border-t transition-colors duration-300 ${
+            isScrolled ? 'border-white/10' : 'border-black/10'
+          }`}>
             <div className="flex flex-col space-y-6 mt-6">
               {navItems.map((item) => (
                 <a 
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  className="text-caption text-white/70 hover:text-white transition-colors duration-300"
+                  className={`text-caption transition-colors duration-300 ${
+                    isScrolled ? 'text-white/70 hover:text-white' : 'text-black/70 hover:text-black'
+                  }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {item}
                 </a>
               ))}
-              <button className="btn-primary w-fit">
+              <button className={`w-fit px-6 py-3 font-medium text-sm tracking-wider uppercase transition-all duration-300 ${
+                isScrolled 
+                  ? 'bg-white text-black hover:bg-gray-100' 
+                  : 'bg-black text-white hover:bg-gray-800'
+              }`}>
                 Join Today
               </button>
             </div>
