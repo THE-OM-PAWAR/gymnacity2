@@ -135,7 +135,12 @@ const Footer = () => {
                       </Link>
                     ) : (
                       <button
-                        onClick={link.onClick || (() => {})}
+                        onClick={() => {
+                          const element = document.querySelector(link.href);
+                          if (element) {
+                            element.scrollIntoView({ behavior: 'smooth' });
+                          }
+                        }}
                         className="block text-xl font-bold uppercase tracking-wide text-black hover:text-red-500 transition-colors duration-300 group text-left"
                         style={{
                           fontFamily: 'var(--font-grotesk), Impact, Arial Black, sans-serif',
