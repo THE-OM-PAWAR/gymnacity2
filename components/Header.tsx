@@ -77,20 +77,6 @@ export default function Header() {
               )
             ))}
           </div>
-
-          {/* Home Button (Desktop) */}
-          <div className="hidden md:flex items-center gap-4">
-            <button
-              onClick={scrollToTop}
-              className={`p-2 rounded-full transition-all duration-300 ${
-                isScrolled 
-                  ? 'bg-white/10 text-white hover:bg-white/20' 
-                  : 'bg-black/10 text-black hover:bg-black/20'
-              }`}
-              title="Go to top"
-            >
-              <Home size={16} />
-            </button>
             
             {/* CTA Button with red accent */}
             <button className={`px-6 py-3 font-medium text-sm tracking-wider uppercase transition-all duration-300 relative overflow-hidden group ${
