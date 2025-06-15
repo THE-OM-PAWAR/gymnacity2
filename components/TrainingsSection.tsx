@@ -46,7 +46,7 @@ export default function TrainingsSection() {
   ];
 
   return (
-    <section ref={sectionRef} className="py-12 md:py-16 bg-zinc-950" id="trainings">
+    <section ref={sectionRef} className="py-12 md:py-16 bg-black" id="trainings">
       <div className="container-custom">
         <motion.div 
           className={`transition-all duration-1000 ${
