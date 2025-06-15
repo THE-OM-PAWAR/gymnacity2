@@ -104,7 +104,7 @@ const Footer = () => {
               </motion.h3>
               <nav className="space-y-4">
                 {[
-                  { href: '/', label: 'HOME'},
+                  { href: '/', label: 'HOME', isLink : true},
                   { href: '#trainings', label: 'TRAININGS' },
                   { href: '#gallery', label: 'GALLERY' },
                   { href: '#membership', label: 'MEMBERSHIP' },
