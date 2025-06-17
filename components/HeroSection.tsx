@@ -49,27 +49,40 @@ export default function HeroSection() {
               </h2>
             </div>
             
-            {/* Top Right - Location */}
-            <div className="absolute top-3 sm:top-4 lg:top-6 right-3 sm:right-4 lg:right-6">
-              <div className="flex items-center gap-2 bg-black/30 backdrop-blur-md px-3 py-2 rounded-full border border-white/20">
-                <MapPin size={12} className="sm:w-3 sm:h-3 lg:w-4 lg:h-4 text-white/80" />
-                <span className="text-white text-[10px] sm:text-xs lg:text-sm font-medium">
-                  Downtown, NY
-                </span>
+            {/* Top Buttons - Responsive for mobile */}
+            <div className="absolute top-3 left-3 right-3 flex flex-col sm:block gap-2 z-10">
+              <div className="flex sm:block justify-between">
+                {/* Top Left - WhatsApp Button */}
+                <button
+                  onClick={() => {
+                    const whatsappNumber = '919753337771';
+                    const message = "Hi! I'm interested in joining Gymnacity. Can you provide more information?";
+                    const encodedMessage = encodeURIComponent(message);
+                    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+                    window.open(whatsappUrl, '_blank');
+                  }}
+                  className="group flex items-center gap-2 bg-green-500/90 backdrop-blur-md px-3 py-2 rounded-full border border-green-400/30 hover:bg-green-500 transition-all duration-300 hover:scale-105 mb-2 sm:mb-0"
+                  style={{ maxWidth: '100%', width: 'fit-content' }}
+                >
+                  <MessageCircle size={12} className="sm:w-3 sm:h-3 lg:w-4 lg:h-4 text-white" />
+                  <span className="text-white text-[10px] sm:text-xs lg:text-sm font-medium">
+                    WhatsApp
+                  </span>
+                </button>
+                {/* Top Right - Location */}
+                <a
+                  href="https://maps.app.goo.gl/66UsYoJdUnmzBKhr7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 bg-black/30 backdrop-blur-md px-3 py-2 rounded-full border border-white/20 hover:bg-red-500/20 transition-colors duration-200 ml-0 sm:ml-auto"
+                  style={{ maxWidth: '100%', width: 'fit-content' }}
+                >
+                  <MapPin size={12} className="sm:w-3 sm:h-3 lg:w-4 lg:h-4 text-white/80" />
+                  <span className="text-white text-[10px] sm:text-xs lg:text-sm font-medium underline">
+                    Hardamlala Chowk, AB Rd, Rau, Indore, Madhya Pradesh 453331
+                  </span>
+                </a>
               </div>
-            </div>
-
-            {/* Top Left - WhatsApp Button */}
-            <div className="absolute top-3 sm:top-4 lg:top-6 left-3 sm:left-4 lg:left-6">
-              <button
-                onClick={handleWhatsAppClick}
-                className="group flex items-center gap-2 bg-green-500/90 backdrop-blur-md px-3 py-2 rounded-full border border-green-400/30 hover:bg-green-500 transition-all duration-300 hover:scale-105"
-              >
-                <MessageCircle size={12} className="sm:w-3 sm:h-3 lg:w-4 lg:h-4 text-white" />
-                <span className="text-white text-[10px] sm:text-xs lg:text-sm font-medium">
-                  WhatsApp
-                </span>
-              </button>
             </div>
             
             {/* Bottom Content - Enhanced mobile layout */}

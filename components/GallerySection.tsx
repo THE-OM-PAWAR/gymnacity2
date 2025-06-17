@@ -35,70 +35,95 @@ export default function GallerySection() {
   ];
 
   const galleryItems = [
+ 
+   
     {
-      id: 1,
-      category: 'equipment',
-      type: 'image',
-      src: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000&auto=format&fit=crop',
-      title: 'Modern Equipment',
-      description: 'State-of-the-art fitness machines'
-    },
-    {
-      id: 2,
-      category: 'classes',
-      type: 'image',
-      src: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1000&auto=format&fit=crop',
-      title: 'Group Training',
-      description: 'High-energy group workouts'
-    },
-    {
-      id: 3,
+      id: 11,
       category: 'facilities',
       type: 'image',
-      src: 'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1000&auto=format&fit=crop',
-      title: 'Spacious Interior',
-      description: 'Open and airy workout spaces'
+      src: '/Screenshot 2025-06-16 220645.png',
+      title: 'Corner Gym Art',
+      description: 'Corner view with graffiti and gym equipment.'
     },
     {
-      id: 4,
-      category: 'equipment',
-      type: 'video',
-      src: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=1000&auto=format&fit=crop',
-      title: 'Cardio Zone',
-      description: 'Premium cardio equipment'
-    },
-    {
-      id: 5,
-      category: 'classes',
-      type: 'image',
-      src: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1000&auto=format&fit=crop',
-      title: 'Personal Training',
-      description: 'One-on-one coaching sessions'
-    },
-    {
-      id: 6,
+      id: 12,
       category: 'facilities',
       type: 'image',
-      src: 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=1000&auto=format&fit=crop',
-      title: 'Locker Rooms',
-      description: 'Clean and modern facilities'
+      src: '/Screenshot 2025-06-16 220615.png',
+      title: 'Spacious Gym Floor',
+      description: 'Open gym floor with equipment and stairs.'
     },
     {
-      id: 7,
-      category: 'equipment',
+      id: 13,
+      category: 'facilities',
       type: 'image',
-      src: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1000&auto=format&fit=crop',
-      title: 'Free Weights',
-      description: 'Complete weight training area'
+      src: '/Screenshot 2025-06-16 220544.png',
+      title: 'Wooden Floor Studio',
+      description: 'Studio area with wooden flooring and mirrors.'
     },
     {
-      id: 8,
-      category: 'classes',
+      id: 14,
+      category: 'facilities',
       type: 'image',
-      src: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1000&auto=format&fit=crop',
-      title: 'Yoga Classes',
-      description: 'Mind and body wellness'
-    }
+      src: '/Screenshot 2025-06-16 220523.png',
+      title: 'Strength Training Zone',
+      description: 'Strength training area with benches and weights.'
+    },
+    {
+      id: 15,
+      category: 'facilities',
+      type: 'image',
+      src: '/Screenshot 2025-06-16 220504.png',
+      title: 'Gym Floor and Stairs',
+      description: 'View of gym floor and staircase.'
+    },
+    {
+      id: 16,
+      category: 'facilities',
+      type: 'image',
+      src: '/Screenshot 2025-06-16 220440.png',
+      title: 'Busy Gym Session',
+      description: 'Multiple people working out in the gym.'
+    },
+    {
+      id: 17,
+      category: 'facilities',
+      type: 'image',
+      src: '/Screenshot 2025-06-16 220405.png',
+      title: 'Studio and Monkey Bars',
+      description: 'Studio with monkey bars and lighting.'
+    },
+    {
+      id: 18,
+      category: 'facilities',
+      type: 'image',
+      src: '/Screenshot 2025-06-16 220351.png',
+      title: 'Dumbbell Rack',
+      description: 'Dumbbell rack and benches in the gym.'
+    },
+    {
+      id: 19,
+      category: 'facilities',
+      type: 'image',
+      src: '/Screenshot 2025-06-16 220305.png',
+      title: 'Gym Exterior',
+      description: 'Night view of the gym building.'
+    }, {
+      id: 9,
+      category: 'facilities',
+      type: 'image',
+      src: '/Screenshot 2025-06-16 220757.png',
+      title: 'Cardio and Treadmills',
+      description: 'Modern treadmills with a city view.'
+    },
+    {
+      id: 10,
+      category: 'facilities',
+      type: 'image',
+      src: '/Screenshot 2025-06-16 220746.png',
+      title: 'Artistic Wall and Leg Press',
+      description: 'Leg press machine with vibrant wall art.'
+    },
   ];
 
   const filteredItems = activeCategory === 'all' 
@@ -141,7 +166,7 @@ export default function GallerySection() {
             </div>
 
             {/* Category Filter */}
-            <div className="flex gap-2 overflow-x-auto pb-2">
+            {/* <div className="flex gap-2 overflow-x-auto pb-2">
               {categories.map((category) => (
                 <button
                   key={category.id}
@@ -155,7 +180,7 @@ export default function GallerySection() {
                   {category.label}
                 </button>
               ))}
-            </div>
+            </div> */}
           </div>
 
           {/* Scroll Controls */}

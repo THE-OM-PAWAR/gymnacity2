@@ -15,12 +15,11 @@ export default function Header() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
   const navItems = [
     { name: 'Home', href: '/' },
-    { name: 'Trainings', href: '#trainings' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Membership', href: '#membership' },
+    { name: 'Trainings', href: '/#trainings' },
+    { name: 'Gallery', href: '/#gallery' },
+    { name: 'Membership', href: '/#membership' },
     { name: 'Contact', href: '/contact' }
   ];
 

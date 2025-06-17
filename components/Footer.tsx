@@ -1,7 +1,7 @@
 "use client"
 import React from 'react';
 import Link from 'next/link';
-import { Dumbbell, Instagram, Linkedin, Globe, Mail, Home } from 'lucide-react';
+import { Dumbbell, Instagram, Linkedin, Globe, Mail, Home, Phone } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const Footer = () => {
@@ -105,9 +105,9 @@ const Footer = () => {
               <nav className="space-y-4">
                 {[
                   { href: '/', label: 'HOME', isLink : true},
-                  { href: '#trainings', label: 'TRAININGS' },
-                  { href: '#gallery', label: 'GALLERY' },
-                  { href: '#membership', label: 'MEMBERSHIP' },
+                  { href: '/#trainings', label: 'TRAININGS' },
+                  { href: '/#gallery', label: 'GALLERY' },
+                  { href: '/#membership', label: 'MEMBERSHIP' },
                   { href: '/contact', label: 'CONTACT', isLink: true },
                 ].map((link, index) => (
                   <motion.div
@@ -173,7 +173,7 @@ const Footer = () => {
                 CONNECT
               </motion.h3>
               <motion.div 
-                className="flex gap-4"
+                className="flex gap-4 mb-6"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.8 }}
@@ -201,6 +201,25 @@ const Footer = () => {
                     <social.icon className="w-5 h-5" />
                   </motion.a>
                 ))}
+              </motion.div>
+              {/* Location & Contact */}
+              <motion.div
+                className="space-y-2 text-base text-gray-700"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 1.0 }}
+                viewport={{ once: true }}
+              >
+                <div className="flex items-start gap-2">
+                  <Home className="w-5 h-5 mt-0.5 text-red-500" />
+                  <a href="https://maps.app.goo.gl/66UsYoJdUnmzBKhr7" target="_blank" rel="noopener noreferrer" className="hover:text-red-500 underline">
+                    Hardamlala Chowk, AB Rd, Rau, Indore, Madhya Pradesh 453331
+                  </a>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Phone className="w-5 h-5 text-red-500" />
+                  <a href="tel:919753337771" className="hover:text-red-500 underline">09753337771</a>
+                </div>
               </motion.div>
             </div>
           </motion.div>

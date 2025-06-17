@@ -14,9 +14,19 @@ export default function ContactPage() {
     message: ''
   });
 
+  const handleWhatsAppSend = () => {
+    const whatsappNumber = '919753337771';
+    const message = `Hi! I'm interested in joining Gymnacity.\n\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nMessage: ${formData.message}`;
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+    window.open(whatsappUrl, '_blank');
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
+    // Send to WhatsApp
+    handleWhatsAppSend();
+    // Handle form submission (log to page or send to backend)
     console.log('Form submitted:', formData);
   };
 
@@ -31,17 +41,17 @@ export default function ContactPage() {
     {
       icon: MapPin,
       title: 'Location',
-      details: ['123 Fitness Street', 'Downtown, NY 10001']
+      details: ['Hardamlala Chowk, AB Rd, Rau, Indore, Madhya Pradesh 453331']
     },
     {
       icon: Phone,
       title: 'Phone',
-      details: ['+1 (555) 123-4567', '+1 (555) 987-6543']
+      details: ['+91 97533 37771']
     },
     {
       icon: Mail,
       title: 'Email',
-      details: ['info@gymnacity.com', 'support@gymnacity.com']
+      details: ['info@gymnacity.com']
     },
     {
       icon: Clock,
@@ -98,6 +108,16 @@ export default function ContactPage() {
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-8">
+                {/* WhatsApp Button for mobile/desktop */}
+                <button
+                  type="button"
+                  onClick={handleWhatsAppSend}
+                  className="group flex items-center gap-2 bg-green-500/90 backdrop-blur-md px-3 py-2 rounded-full border border-green-400/30 hover:bg-green-500 transition-all duration-300 hover:scale-105 mb-2"
+                >
+                  <Phone className="w-4 h-4 text-white" />
+                  <span className="text-white text-xs font-medium">Send via WhatsApp</span>
+                </button>
+
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-caption text-white/50 mb-3">
@@ -222,14 +242,16 @@ export default function ContactPage() {
                 viewport={{ once: true }}
                 className="aspect-[4/3] bg-zinc-900 rounded-lg overflow-hidden relative"
               >
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-center">
-                    <MapPin size={32} className="text-white/30 mx-auto mb-4" />
-                    <p className="text-caption text-white/40">
-                      INTERACTIVE MAP
-                    </p>
-                  </div>
-                </div>
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3682.43673772463!2d75.8142281!3d22.6374996!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fbe8bfd81fe7%3A0xe32bb56403393ac9!2sGYMNACITY%20The%20Body%20Technician!5e0!3m2!1sen!2sin!4v1750163177735!5m2!1sen!2sin"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0"
+                />
               </motion.div>
             </motion.div>
           </div>
